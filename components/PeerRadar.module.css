@@ -1,0 +1,248 @@
+/* ─────────────────────────────────────────────────────────────
+   KAAVAL — Peer Radar Styles
+   ───────────────────────────────────────────────────────────── */
+
+.radarContainer {
+    background: linear-gradient(135deg, rgba(20, 20, 35, 0.95), rgba(30, 30, 50, 0.9));
+    border: 1px solid rgba(0, 200, 150, 0.15);
+    border-radius: 20px;
+    padding: 24px;
+    backdrop-filter: blur(20px);
+}
+
+.header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+}
+
+.title {
+    font-size: 16px;
+    font-weight: 700;
+    color: #fff;
+    margin: 0;
+}
+
+.statusDot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+}
+
+.online {
+    background: #00e096;
+    box-shadow: 0 0 8px rgba(0, 224, 150, 0.5);
+}
+
+.offline {
+    background: #ff6b00;
+    box-shadow: 0 0 8px rgba(255, 107, 0, 0.5);
+}
+
+/* ── Radar Visualization ── */
+
+.radar {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 1;
+    max-width: 280px;
+    margin: 0 auto 20px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(0, 200, 150, 0.05) 0%, transparent 70%);
+}
+
+.ring {
+    position: absolute;
+    border-radius: 50%;
+    border: 1px solid rgba(0, 200, 150, 0.12);
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+}
+
+.ring1 {
+    width: 35%;
+    height: 35%;
+}
+
+.ring2 {
+    width: 65%;
+    height: 65%;
+}
+
+.ring3 {
+    width: 95%;
+    height: 95%;
+}
+
+.centerDot {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 32px;
+    height: 32px;
+    background: rgba(0, 200, 150, 0.2);
+    border: 2px solid rgba(0, 200, 150, 0.5);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 2;
+}
+
+.centerDot span {
+    font-size: 8px;
+    font-weight: 800;
+    color: #00e096;
+    letter-spacing: 1px;
+}
+
+.peerDot {
+    position: absolute;
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    transform: translate(-50%, -50%);
+    z-index: 1;
+    cursor: pointer;
+    transition: transform 0.2s;
+}
+
+.peerDot:hover {
+    transform: translate(-50%, -50%) scale(1.5);
+}
+
+.peerPulse {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    transform: translate(-50%, -50%);
+    animation: radarPulse 2s ease-out infinite;
+}
+
+.connected .peerPulse,
+.peerDot.connected {
+    background: rgba(120, 90, 255, 0.8);
+    border: none;
+}
+
+.connected .peerPulse {
+    background: transparent;
+    border: 1px solid rgba(120, 90, 255, 0.4);
+}
+
+.nearby .peerPulse,
+.peerDot.nearby {
+    background: rgba(0, 200, 150, 0.8);
+    border: none;
+}
+
+.nearby .peerPulse {
+    background: transparent;
+    border: 1px solid rgba(0, 200, 150, 0.4);
+}
+
+.outOfRange .peerPulse,
+.peerDot.outOfRange {
+    background: rgba(255, 255, 255, 0.25);
+    border: none;
+}
+
+.outOfRange .peerPulse {
+    background: transparent;
+    border: 1px solid rgba(255, 255, 255, 0.15);
+}
+
+/* ── Peer List ── */
+
+.peerList {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.peerRow {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 8px 12px;
+    background: rgba(255, 255, 255, 0.03);
+    border-radius: 10px;
+    transition: background 0.2s;
+}
+
+.peerRow:hover {
+    background: rgba(255, 255, 255, 0.06);
+}
+
+.dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    flex-shrink: 0;
+}
+
+.dot.connected {
+    background: #785aff;
+}
+
+.dot.nearby {
+    background: #00e096;
+}
+
+.dot.outOfRange {
+    background: rgba(255, 255, 255, 0.25);
+}
+
+.peerName {
+    font-size: 13px;
+    font-weight: 600;
+    color: rgba(255, 255, 255, 0.85);
+    flex: 1;
+}
+
+.peerDistance {
+    font-size: 11px;
+    color: rgba(255, 255, 255, 0.4);
+    font-variant-numeric: tabular-nums;
+}
+
+.peerStatus {
+    font-size: 10px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.peerStatus.connected {
+    color: #a78bfa;
+}
+
+.peerStatus.nearby {
+    color: #00e096;
+}
+
+.peerStatus.outOfRange {
+    color: rgba(255, 255, 255, 0.3);
+}
+
+/* ── Animations ── */
+
+@keyframes radarPulse {
+    0% {
+        width: 100%;
+        height: 100%;
+        opacity: 0.6;
+    }
+
+    100% {
+        width: 250%;
+        height: 250%;
+        opacity: 0;
+    }
+}

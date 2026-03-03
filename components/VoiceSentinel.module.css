@@ -1,0 +1,450 @@
+/* ─────────────────────────────────────────────────────────────
+   KAAVAL — Voice Sentinel Styles
+   ───────────────────────────────────────────────────────────── */
+
+.container {
+    background: linear-gradient(135deg, rgba(20, 20, 35, 0.95), rgba(25, 25, 45, 0.9));
+    border: 1px solid rgba(120, 90, 255, 0.15);
+    border-radius: 20px;
+    padding: 24px;
+    backdrop-filter: blur(20px);
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+/* ── Header ── */
+
+.header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.headerIcon {
+    font-size: 28px;
+    width: 48px;
+    height: 48px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(135deg, rgba(120, 90, 255, 0.2), rgba(60, 40, 180, 0.15));
+    border-radius: 14px;
+}
+
+.title {
+    font-size: 18px;
+    font-weight: 700;
+    color: #fff;
+    margin: 0;
+}
+
+.subtitle {
+    font-size: 12px;
+    color: rgba(255, 255, 255, 0.4);
+    margin: 2px 0 0;
+}
+
+/* ── Mic Section ── */
+
+.micSection {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+}
+
+.micButton {
+    width: 80px;
+    height: 80px;
+    border-radius: 50%;
+    border: 2px solid rgba(120, 90, 255, 0.3);
+    background: linear-gradient(135deg, rgba(120, 90, 255, 0.15), rgba(120, 90, 255, 0.05));
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: border-color 0.3s, background 0.3s;
+}
+
+.micButton:hover {
+    border-color: rgba(120, 90, 255, 0.6);
+    background: rgba(120, 90, 255, 0.2);
+}
+
+.micButton:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+.micActive {
+    border-color: rgba(120, 90, 255, 0.8);
+    background: rgba(120, 90, 255, 0.25);
+}
+
+.micIcon {
+    font-size: 32px;
+}
+
+.micLabel {
+    font-size: 12px;
+    color: rgba(255, 255, 255, 0.4);
+    margin: 0;
+}
+
+.manualToggle {
+    background: none;
+    border: none;
+    color: rgba(255, 255, 255, 0.35);
+    font-size: 11px;
+    cursor: pointer;
+    padding: 4px 8px;
+    transition: color 0.2s;
+}
+
+.manualToggle:hover {
+    color: rgba(255, 255, 255, 0.6);
+}
+
+/* ── Waveform ── */
+
+.waveform {
+    display: flex;
+    gap: 3px;
+    align-items: center;
+    height: 30px;
+}
+
+.waveform span {
+    display: block;
+    width: 4px;
+    height: 100%;
+    background: #a78bfa;
+    border-radius: 2px;
+    animation: wave 0.6s ease-in-out infinite alternate;
+}
+
+.waveform span:nth-child(1) {
+    animation-delay: 0s;
+    height: 60%;
+}
+
+.waveform span:nth-child(2) {
+    animation-delay: 0.1s;
+    height: 100%;
+}
+
+.waveform span:nth-child(3) {
+    animation-delay: 0.2s;
+    height: 40%;
+}
+
+.waveform span:nth-child(4) {
+    animation-delay: 0.3s;
+    height: 80%;
+}
+
+.waveform span:nth-child(5) {
+    animation-delay: 0.4s;
+    height: 50%;
+}
+
+@keyframes wave {
+    0% {
+        transform: scaleY(0.5);
+    }
+
+    100% {
+        transform: scaleY(1.2);
+    }
+}
+
+/* ── Manual Form ── */
+
+.manualForm {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    overflow: hidden;
+}
+
+.textArea {
+    width: 100%;
+    padding: 12px 14px;
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 12px;
+    color: #fff;
+    font-size: 13px;
+    font-family: inherit;
+    resize: vertical;
+    outline: none;
+    box-sizing: border-box;
+    transition: border-color 0.2s;
+}
+
+.textArea:focus {
+    border-color: rgba(120, 90, 255, 0.5);
+}
+
+.textArea::placeholder {
+    color: rgba(255, 255, 255, 0.25);
+}
+
+/* ── Buttons ── */
+
+.analyzeBtn {
+    padding: 10px 18px;
+    background: linear-gradient(135deg, #785aff, #6344e0);
+    border: none;
+    border-radius: 10px;
+    color: #fff;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: transform 0.15s, opacity 0.2s;
+}
+
+.analyzeBtn:hover {
+    transform: scale(1.02);
+}
+
+.analyzeBtn:active {
+    transform: scale(0.98);
+}
+
+.analyzeBtn:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+    transform: none;
+}
+
+.resetBtn {
+    padding: 8px 16px;
+    background: rgba(255, 255, 255, 0.06);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 8px;
+    color: rgba(255, 255, 255, 0.5);
+    font-size: 12px;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.resetBtn:hover {
+    background: rgba(255, 255, 255, 0.1);
+    color: rgba(255, 255, 255, 0.7);
+}
+
+/* ── Voice Error ── */
+
+.voiceError {
+    padding: 10px 14px;
+    background: rgba(255, 100, 50, 0.1);
+    border: 1px solid rgba(255, 100, 50, 0.2);
+    border-radius: 10px;
+    font-size: 12px;
+    color: #ff8a65;
+}
+
+/* ── Transcript ── */
+
+.transcriptBox {
+    padding: 16px;
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 14px;
+}
+
+.transcriptLabel {
+    font-size: 10px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: rgba(255, 255, 255, 0.35);
+    margin: 0 0 8px;
+}
+
+.transcriptText {
+    font-size: 14px;
+    color: rgba(255, 255, 255, 0.85);
+    line-height: 1.6;
+    margin: 0;
+}
+
+.interim {
+    color: rgba(120, 90, 255, 0.6);
+    font-style: italic;
+}
+
+.transcriptActions {
+    display: flex;
+    gap: 8px;
+    margin-top: 12px;
+}
+
+/* ── Analyzing State ── */
+
+.analyzingState {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+    padding: 24px;
+}
+
+.brainPulse {
+    font-size: 48px;
+}
+
+.analyzingText {
+    font-size: 14px;
+    font-weight: 600;
+    color: #a78bfa;
+    margin: 0;
+}
+
+.progressBar {
+    width: 100%;
+    max-width: 200px;
+    height: 3px;
+    background: rgba(120, 90, 255, 0.15);
+    border-radius: 3px;
+    overflow: hidden;
+}
+
+.progressFill {
+    height: 100%;
+    background: linear-gradient(90deg, #785aff, #a78bfa);
+    border-radius: 3px;
+}
+
+/* ── Error ── */
+
+.errorBox {
+    padding: 14px;
+    background: rgba(255, 80, 50, 0.1);
+    border: 1px solid rgba(255, 80, 50, 0.2);
+    border-radius: 12px;
+    font-size: 13px;
+    color: #ff8a65;
+}
+
+.errorBox p {
+    margin: 0;
+}
+
+.errorDetail {
+    font-size: 11px;
+    color: rgba(255, 138, 101, 0.6);
+    margin-top: 4px !important;
+}
+
+/* ── Result Card ── */
+
+.resultCard {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+.threatBadge {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 14px 16px;
+    border: 1px solid;
+    border-radius: 14px;
+}
+
+.threatIcon {
+    font-size: 28px;
+    flex-shrink: 0;
+}
+
+.threatLevel {
+    display: block;
+    font-size: 16px;
+    font-weight: 800;
+    letter-spacing: 1px;
+}
+
+.threatCategory {
+    display: block;
+    font-size: 12px;
+    color: rgba(255, 255, 255, 0.5);
+    margin-top: 1px;
+}
+
+.confidenceBadge {
+    margin-left: auto;
+    text-align: center;
+    flex-shrink: 0;
+}
+
+.confidenceBadge span:first-child {
+    display: block;
+    font-size: 20px;
+    font-weight: 800;
+    color: rgba(255, 255, 255, 0.9);
+    font-variant-numeric: tabular-nums;
+}
+
+.confidenceLabel {
+    display: block;
+    font-size: 9px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: rgba(255, 255, 255, 0.35) !important;
+    font-weight: 600 !important;
+}
+
+/* ── Action Plan ── */
+
+.actionPlan {
+    padding: 16px;
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid rgba(255, 255, 255, 0.06);
+    border-radius: 14px;
+}
+
+.actionTitle {
+    font-size: 12px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: rgba(255, 255, 255, 0.45);
+    margin: 0 0 12px;
+}
+
+.actionList {
+    padding-left: 18px;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.actionItem {
+    font-size: 13px;
+    color: rgba(255, 255, 255, 0.8);
+    line-height: 1.5;
+    padding-left: 4px;
+}
+
+.actionItem::marker {
+    color: #a78bfa;
+    font-weight: 700;
+}
+
+/* ── Auto SOS Notice ── */
+
+.autoSOSNotice {
+    padding: 10px 14px;
+    background: rgba(255, 50, 50, 0.1);
+    border: 1px solid rgba(255, 50, 50, 0.25);
+    border-radius: 10px;
+    font-size: 12px;
+    font-weight: 600;
+    color: #ff6b6b;
+    text-align: center;
+}

@@ -1,0 +1,103 @@
+/* ─────────────────────────────────────────────────────────────
+   KAAVAL — Bottom Navigation Styles (Phase 10)
+   Mobile-hardened touch targets and safe-area support.
+   ───────────────────────────────────────────────────────────── */
+
+.nav {
+    position: fixed;
+    bottom: 16px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    padding: 8px 12px;
+    background: var(--color-surface-glass);
+    backdrop-filter: blur(24px) saturate(1.5);
+    -webkit-backdrop-filter: blur(24px) saturate(1.5);
+    border: 1px solid var(--color-border);
+    border-radius: 22px;
+    z-index: 9000;
+    box-shadow:
+        0 8px 32px rgba(0, 0, 0, 0.4),
+        inset 0 1px 0 rgba(100, 255, 218, 0.05);
+}
+
+/* Safe-area bottom for notch devices */
+@supports (padding-bottom: env(safe-area-inset-bottom)) {
+    .nav {
+        bottom: max(16px, env(safe-area-inset-bottom));
+    }
+}
+
+.item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 2px;
+    /* Phase 10: 44x48 touch targets for stress-proof tapping */
+    min-width: 64px;
+    min-height: 48px;
+    padding: 8px 20px;
+    border-radius: 16px;
+    text-decoration: none;
+    color: var(--color-text-muted);
+    transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+    position: relative;
+    -webkit-tap-highlight-color: transparent;
+    touch-action: manipulation;
+}
+
+.item:hover {
+    color: var(--color-text-secondary);
+    background: rgba(100, 255, 218, 0.05);
+}
+
+.item:active {
+    transform: scale(0.95);
+}
+
+.item.active {
+    color: var(--color-cyan);
+}
+
+.icon {
+    font-size: 22px;
+    line-height: 1;
+}
+
+.label {
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+}
+
+.indicator {
+    position: absolute;
+    bottom: 2px;
+    width: 16px;
+    height: 3px;
+    background: var(--color-cyan);
+    border-radius: 2px;
+    box-shadow: 0 0 8px var(--color-cyan-glow);
+}
+
+/* ── Mobile Nav Sizing ── */
+
+@media (max-width: 380px) {
+    .nav {
+        padding: 6px 10px;
+        gap: 2px;
+    }
+
+    .item {
+        padding: 6px 16px;
+        min-width: 56px;
+    }
+
+    .label {
+        font-size: 9px;
+    }
+}

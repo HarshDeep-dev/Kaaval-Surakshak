@@ -1,0 +1,96 @@
+/* ─────────────────────────────────────────────────────────────
+   KAAVAL — Quick Evidence Styles
+   ───────────────────────────────────────────────────────────── */
+
+.container {
+    background: var(--color-surface-glass);
+    backdrop-filter: blur(16px);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-lg);
+    padding: 20px;
+}
+
+.header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 16px;
+}
+
+.headerIcon {
+    font-size: 28px;
+}
+
+.title {
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--color-text-primary);
+    margin: 0;
+}
+
+.subtitle {
+    font-size: 11px;
+    color: var(--color-text-muted);
+    margin: 0;
+}
+
+.grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+}
+
+.card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    padding: 16px 8px;
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
+    cursor: pointer;
+    transition: all 0.2s;
+    font-family: inherit;
+    color: var(--color-text-primary);
+}
+
+.card:hover {
+    background: rgba(100, 255, 218, 0.05);
+    border-color: rgba(100, 255, 218, 0.15);
+    transform: translateY(-2px);
+}
+
+.card:active {
+    transform: scale(0.96);
+}
+
+.iconCircle {
+    width: 48px;
+    height: 48px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    font-size: 22px;
+}
+
+.photo {
+    background: rgba(255, 75, 75, 0.12);
+}
+
+.video {
+    background: rgba(100, 255, 218, 0.12);
+}
+
+.upload {
+    background: rgba(120, 90, 255, 0.12);
+}
+
+.cardLabel {
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+    color: var(--color-text-secondary);
+    text-transform: uppercase;
+}

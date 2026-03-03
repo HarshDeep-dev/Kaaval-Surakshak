@@ -1,0 +1,126 @@
+/* ─────────────────────────────────────────────────────────────
+   KAAVAL — Incident Card Styles (Phase 9)
+   ───────────────────────────────────────────────────────────── */
+
+.card {
+    background: linear-gradient(145deg, rgba(29, 45, 80, 0.7), rgba(15, 25, 50, 0.8));
+    border: 1px solid rgba(100, 255, 218, 0.06);
+    border-radius: 16px;
+    padding: 16px 18px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    transition: border-color 0.2s ease;
+}
+
+.card:hover {
+    border-color: rgba(100, 255, 218, 0.12);
+}
+
+/* ── Header ── */
+
+.cardHeader {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 8px;
+}
+
+.authorRow {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
+.authorName {
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--color-text-primary);
+}
+
+.roleBadge {
+    font-size: 10px;
+    font-weight: 700;
+    padding: 2px 8px;
+    border: 1px solid;
+    border-radius: 20px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    white-space: nowrap;
+}
+
+.timestamp {
+    font-size: 11px;
+    color: var(--color-text-muted);
+    white-space: nowrap;
+    flex-shrink: 0;
+}
+
+/* ── Description ── */
+
+.description {
+    font-size: 13px;
+    color: rgba(255, 255, 255, 0.75);
+    line-height: 1.6;
+    word-break: break-word;
+}
+
+/* ── Media Preview ── */
+
+.mediaPreview {
+    border-radius: 12px;
+    overflow: hidden;
+    max-height: 200px;
+    border: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.mediaImage {
+    width: 100%;
+    height: auto;
+    max-height: 200px;
+    object-fit: cover;
+    display: block;
+}
+
+/* ── Footer ── */
+
+.cardFooter {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding-top: 6px;
+    border-top: 1px solid rgba(255, 255, 255, 0.04);
+}
+
+.evidenceBadge {
+    font-size: 11px;
+    font-weight: 600;
+    color: #64b5f6;
+    background: rgba(100, 181, 246, 0.1);
+    padding: 3px 10px;
+    border-radius: 8px;
+    border: 1px solid rgba(100, 181, 246, 0.15);
+}
+
+.statusPill {
+    font-size: 10px;
+    font-weight: 700;
+    padding: 3px 10px;
+    border-radius: 20px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.statusPending {
+    background: rgba(255, 183, 77, 0.12);
+    border: 1px solid rgba(255, 183, 77, 0.25);
+    color: #ffb74d;
+}
+
+.statusAddressed {
+    background: rgba(102, 187, 106, 0.12);
+    border: 1px solid rgba(102, 187, 106, 0.25);
+    color: #66bb6a;
+}

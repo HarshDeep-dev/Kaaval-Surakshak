@@ -1,0 +1,206 @@
+/* ─────────────────────────────────────────────────────────────
+   KAAVAL — Connect Hub Styles (Phase 9)
+   ───────────────────────────────────────────────────────────── */
+
+.hub {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+/* ── Header ── */
+
+.header {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.headerIcon {
+    font-size: 24px;
+}
+
+.title {
+    font-size: 16px;
+    font-weight: 800;
+    color: var(--color-text-primary);
+    letter-spacing: 0.5px;
+}
+
+.subtitle {
+    font-size: 11px;
+    color: var(--color-text-secondary);
+}
+
+/* ── Role Selector ── */
+
+.roleRow {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
+.roleLabel {
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--color-text-muted);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.roleChips {
+    display: flex;
+    gap: 6px;
+    flex-wrap: wrap;
+}
+
+.roleChip {
+    padding: 4px 10px;
+    font-size: 10px;
+    font-weight: 700;
+    color: rgba(255, 255, 255, 0.5);
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 16px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.roleChip:hover {
+    background: rgba(255, 255, 255, 0.08);
+}
+
+.roleChipActive {
+    background: rgba(100, 255, 218, 0.1);
+    border-color: rgba(100, 255, 218, 0.3);
+    color: #64ffda;
+}
+
+/* ── College Grid ── */
+
+.grid {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.card {
+    background: rgba(29, 45, 80, 0.5);
+    border: 1px solid rgba(255, 255, 255, 0.06);
+    border-radius: 14px;
+    padding: 14px 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    transition: all 0.2s ease;
+}
+
+.card:hover {
+    border-color: rgba(100, 255, 218, 0.1);
+}
+
+.cardJoined {
+    border-color: rgba(100, 255, 218, 0.15);
+    background: rgba(29, 45, 80, 0.7);
+}
+
+.cardTop {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.logo {
+    font-size: 28px;
+    width: 40px;
+    height: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(255, 255, 255, 0.04);
+    border-radius: 10px;
+    flex-shrink: 0;
+}
+
+.cardInfo {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    flex: 1;
+    min-width: 0;
+}
+
+.collegeName {
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--color-text-primary);
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.memberCount {
+    font-size: 11px;
+    color: var(--color-text-secondary);
+}
+
+/* ── Card Actions ── */
+
+.cardActions {
+    display: flex;
+    gap: 8px;
+}
+
+.joinBtn {
+    flex: 1;
+    padding: 8px 14px;
+    font-size: 12px;
+    font-weight: 700;
+    color: #0a192f;
+    background: var(--color-cyan);
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.joinBtn:hover {
+    box-shadow: 0 2px 12px rgba(100, 255, 218, 0.3);
+    transform: translateY(-1px);
+}
+
+.openBtn {
+    flex: 1;
+    padding: 8px 14px;
+    font-size: 12px;
+    font-weight: 700;
+    color: #64ffda;
+    background: rgba(100, 255, 218, 0.1);
+    border: 1px solid rgba(100, 255, 218, 0.25);
+    border-radius: 10px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.openBtn:hover {
+    background: rgba(100, 255, 218, 0.15);
+}
+
+.leaveBtn {
+    padding: 8px 12px;
+    font-size: 11px;
+    font-weight: 600;
+    color: rgba(255, 255, 255, 0.4);
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid rgba(255, 255, 255, 0.06);
+    border-radius: 10px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.leaveBtn:hover {
+    color: #ef5350;
+    border-color: rgba(239, 83, 80, 0.2);
+    background: rgba(239, 83, 80, 0.08);
+}

@@ -1,0 +1,358 @@
+/* ─────────────────────────────────────────────────────────────
+   KAAVAL — Shield Mesh Map Styles (Phase 6)
+   Tactical map with POI filters, glassmorphic overlays.
+   ───────────────────────────────────────────────────────────── */
+
+/* ── Container ── */
+
+.container {
+    background: var(--color-surface-glass);
+    backdrop-filter: blur(16px);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+}
+
+.container.fullscreen {
+    position: fixed;
+    inset: 0;
+    border-radius: 0;
+    border: none;
+    z-index: 5000;
+}
+
+/* ── Header ── */
+
+.header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 16px 20px;
+}
+
+.headerIcon {
+    font-size: 32px;
+}
+
+.title {
+    font-size: 16px;
+    font-weight: 700;
+    margin: 0;
+}
+
+.subtitle {
+    font-size: 11px;
+    color: var(--color-text-muted);
+    margin: 0;
+}
+
+.statusBadge {
+    margin-left: auto;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 12px;
+    background: rgba(0, 0, 0, 0.3);
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--color-text-secondary);
+}
+
+.statusDot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+}
+
+.tracking {
+    background: var(--color-cyan);
+    box-shadow: 0 0 6px var(--color-cyan-glow);
+}
+
+.noTracking {
+    background: var(--color-danger);
+    box-shadow: 0 0 6px var(--color-danger-glow);
+}
+
+.geoError {
+    padding: 8px 20px;
+    font-size: 12px;
+    color: var(--color-warning);
+    background: rgba(255, 160, 0, 0.08);
+}
+
+/* ── Filter Bar ── */
+
+.filterBar {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 8px 16px;
+    background: rgba(0, 0, 0, 0.2);
+    border-top: 1px solid var(--color-border);
+    overflow-x: auto;
+}
+
+.filterBarFullscreen {
+    position: absolute;
+    top: 12px;
+    left: 12px;
+    right: 12px;
+    z-index: 500;
+    background: var(--color-surface-glass);
+    backdrop-filter: blur(20px);
+    border: 1px solid var(--color-border);
+    border-radius: 16px;
+    padding: 8px 12px;
+}
+
+.filterBtn {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    padding: 6px 12px;
+    border: 1px solid var(--color-border);
+    border-radius: 10px;
+    background: rgba(255, 255, 255, 0.03);
+    color: var(--color-text-muted);
+    font-size: 11px;
+    font-weight: 600;
+    font-family: inherit;
+    cursor: pointer;
+    transition: all 0.2s;
+    white-space: nowrap;
+}
+
+.filterBtn:hover {
+    background: rgba(100, 255, 218, 0.05);
+}
+
+.filterBtn.filterActive {
+    background: rgba(100, 255, 218, 0.1);
+    border-color: rgba(100, 255, 218, 0.3);
+    color: var(--color-cyan);
+}
+
+.filterBadge {
+    margin-left: auto;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    font-size: 10px;
+    font-weight: 600;
+    color: var(--color-text-muted);
+    text-transform: uppercase;
+}
+
+/* ── Map ── */
+
+.mapWrapper {
+    position: relative;
+    height: 400px;
+}
+
+.mapFullscreen {
+    height: calc(100dvh - 60px);
+}
+
+.map {
+    width: 100%;
+    height: 100%;
+    background: #0a192f;
+}
+
+/* ── User Marker (Radar Pulse) ── */
+
+.userMarker {
+    position: relative;
+}
+
+.radarPulse {
+    position: absolute;
+    inset: 0;
+    border-radius: 50%;
+    border: 2px solid var(--color-cyan);
+    opacity: 0;
+    animation: radarExpand 2s ease-out infinite;
+}
+
+.radarPulseDelay {
+    animation-delay: 1s;
+}
+
+@keyframes radarExpand {
+    0% {
+        transform: scale(0.5);
+        opacity: 0.8;
+    }
+
+    100% {
+        transform: scale(2.5);
+        opacity: 0;
+    }
+}
+
+.userDot {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    background: var(--color-cyan);
+    box-shadow: 0 0 12px var(--color-cyan-glow);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 10px;
+    color: var(--color-bg);
+    font-weight: 900;
+}
+
+/* ── Victim Marker ── */
+
+.victimMarker {
+    position: relative;
+}
+
+.victimPulse {
+    position: absolute;
+    inset: 0;
+    border-radius: 50%;
+    background: var(--color-danger-glow);
+    animation: victimBeat 1s ease-in-out infinite;
+}
+
+@keyframes victimBeat {
+
+    0%,
+    100% {
+        transform: scale(1);
+        opacity: 0.4;
+    }
+
+    50% {
+        transform: scale(1.6);
+        opacity: 0;
+    }
+}
+
+.victimDot {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    font-size: 20px;
+    filter: drop-shadow(0 0 6px rgba(255, 75, 75, 0.6));
+}
+
+/* ── POI Markers ── */
+
+.poiMarker {
+    position: relative;
+}
+
+.poiDot {
+    width: 28px;
+    height: 28px;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 14px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+    border: 2px solid rgba(255, 255, 255, 0.2);
+}
+
+/* ── Route Panel ── */
+
+.routePanel {
+    position: absolute;
+    bottom: 16px;
+    left: 16px;
+    right: 16px;
+    padding: 16px;
+    background: var(--color-surface-glass);
+    backdrop-filter: blur(20px);
+    border: 1px solid var(--color-border);
+    border-radius: 16px;
+    z-index: 400;
+}
+
+.routeHeader {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 12px;
+}
+
+.routeIcon {
+    font-size: 20px;
+}
+
+.routeTitle {
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--color-danger);
+}
+
+.routeStats {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+}
+
+.routeStat {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+
+.routeValue {
+    font-size: 20px;
+    font-weight: 800;
+    color: var(--color-text-primary);
+}
+
+.routeLabel {
+    font-size: 10px;
+    color: var(--color-text-muted);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.routeDivider {
+    width: 1px;
+    height: 32px;
+    background: var(--color-border);
+}
+
+/* ── Badge ── */
+
+.victimCountBadge {
+    position: absolute;
+    top: 16px;
+    right: 16px;
+    padding: 6px 14px;
+    background: var(--color-danger);
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 700;
+    color: #fff;
+    z-index: 400;
+    animation: pulse 2s ease-in-out infinite;
+}
+
+@keyframes pulse {
+
+    0%,
+    100% {
+        box-shadow: 0 0 0 0 var(--color-danger-glow);
+    }
+
+    50% {
+        box-shadow: 0 0 0 8px transparent;
+    }
+}

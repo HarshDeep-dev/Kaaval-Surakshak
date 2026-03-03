@@ -1,0 +1,179 @@
+/* ─────────────────────────────────────────────────────────────
+   KAAVAL — Dashboard Page Styles (Phase 10)
+   Mobile-first responsive layout with touch target hardening.
+   ───────────────────────────────────────────────────────────── */
+
+.main {
+  min-height: 100dvh;
+  padding: 20px 16px;
+  max-width: 600px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+/* ── Header ── */
+
+.header {
+  display: flex;
+  align-items: center;
+  padding: 8px 0 4px;
+  gap: 12px;
+}
+
+.hamburger {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  /* Phase 10: 44x44 minimum touch target */
+  min-width: 44px;
+  min-height: 44px;
+  padding: 12px;
+  align-items: center;
+  justify-content: center;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 12px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  flex-shrink: 0;
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+}
+
+.hamburger:hover {
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.hamburger:active {
+  background: rgba(100, 255, 218, 0.1);
+  transform: scale(0.95);
+}
+
+.hamburgerLine {
+  display: block;
+  width: 20px;
+  height: 2px;
+  background: rgba(255, 255, 255, 0.7);
+  border-radius: 1px;
+  transition: all 0.2s ease;
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex: 1;
+  /* Prevent text overflow on small screens */
+  min-width: 0;
+}
+
+.logoIcon {
+  font-size: 30px;
+  flex-shrink: 0;
+}
+
+.appName {
+  font-size: 22px;
+  font-weight: 900;
+  letter-spacing: 4px;
+  color: var(--color-text-primary);
+  line-height: 1;
+}
+
+.tagline {
+  font-size: 9px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--color-cyan);
+  opacity: 0.7;
+  margin-top: 2px;
+}
+
+.headerSpacer {
+  width: 44px;
+  flex-shrink: 0;
+}
+
+/* ── Sections ── */
+
+.shieldSection {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  padding: 12px 0;
+}
+
+.section {
+  width: 100%;
+}
+
+.statusSection {
+  width: 100%;
+}
+
+.criticalSection {
+  width: 100%;
+  margin-top: auto;
+  padding-top: 8px;
+}
+
+/* ── Recording Bar ── */
+
+.recordingBar {
+  padding: 10px 16px;
+  background: rgba(255, 50, 50, 0.1);
+  border: 1px solid rgba(255, 50, 50, 0.2);
+  border-radius: 12px;
+  font-size: 13px;
+  font-weight: 600;
+  color: #ff6b6b;
+  text-align: center;
+  animation: recordPulse 1.5s ease-in-out infinite;
+}
+
+@keyframes recordPulse {
+
+  0%,
+  100% {
+    opacity: 1;
+  }
+
+  50% {
+    opacity: 0.6;
+  }
+}
+
+.navSpacer {
+  height: calc(var(--nav-height) + 8px);
+}
+
+/* ── Mobile Responsive (Phase 10) ── */
+
+@media (max-width: 380px) {
+  .main {
+    padding: 16px 12px;
+    gap: 12px;
+  }
+
+  .appName {
+    font-size: 18px;
+    letter-spacing: 3px;
+  }
+
+  .shieldSection {
+    padding: 8px 0;
+  }
+}
+
+@media (max-width: 320px) {
+  .appName {
+    font-size: 16px;
+    letter-spacing: 2px;
+  }
+
+  .tagline {
+    font-size: 8px;
+  }
+}
